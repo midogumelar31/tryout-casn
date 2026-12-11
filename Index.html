@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tryout SKD CASN 2026 — 15 Paket</title>
+<style>
+  :root{--biru:#0d47a1;--biru2:#1565c0;--hijau:#2e7d32;--merah:#c62828;--kuning:#f9a825;--bg:#f4f6f9;}
+  *{box-sizing:border-box;font-family:'Segoe UI',system-ui,Arial,sans-serif;}
+  body{margin:0;background:var(--bg);color:#212121;}
+  .container{max-width:900px;margin:0 auto;padding:14px;}
+  .card{background:#fff;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.08);padding:22px;margin-bottom:14px;}
+  h1{color:var(--biru);font-size:22px;margin:0 0 8px;}
+  h2{color:var(--biru);font-size:18px;}
+  h3{color:var(--biru);font-size:15px;}
+  .btn{display:inline-block;background:var(--biru2);color:#fff;border:none;border-radius:8px;padding:12px 24px;font-size:16px;cursor:pointer;margin:4px;}
+  .btn:hover{background:var(--biru);}
+  .btn.success{background:var(--hijau);}
+  .btn.warn{background:var(--merah);}
+  .btn.small{padding:6px 12px;font-size:13px;}
+  table{border-collapse:collapse;width:100%;}
+  th,td{border:1px solid #cfd8dc;padding:8px;text-align:left;font-size:14px;}
+  th{background:#e3f2fd;}
+  .hidden{display:none;}
+  #timer{font-size:20px;font-weight:bold;color:var(--merah);}
+  .badge{display:inline-block;padding:4px 10px;border-radius:12px;color:#fff;font-size:12px;font-weight:bold;}
+  .bTWK{background:#1565c0;} .bTIU{background:#6a1b9a;} .bTKP{background:#ef6c00;}
+  .opt{display:block;border:1px solid #cfd8dc;border-radius:8px;padding:12px 16px;margin:8px 0;cursor:pointer;background:#fafafa;}
+  .opt:hover{background:#e3f2fd;border-color:var(--biru2);}
+  .opt.sel{background:#e3f2fd;border-color:var(--biru2);font-weight:bold;}
+  .grid{display:grid;grid-template-columns:repeat(11,1fr);gap:4px;margin:12px 0;}
+  .gq{padding:6px 0;text-align:center;border-radius:6px;border:1px solid #cfd8dc;cursor:pointer;font-size:12px;background:#fff;}
+  .gq.ans{background:#1b5e20;color:#fff;border-color:#1b5e20;}
+  .gq.cur{outline:3px solid var(--kuning);}
+  .lulus{color:var(--hijau);font-weight:bold;} .gugur{color:var(--merah);font-weight:bold;}
+  .pill{display:inline-block;padding:2px 8px;border-radius:10px;font-size:12px;margin:1px;}
+  .p1{background:#ffcdd2;} .p3{background:#fff9c4;} .p5{background:#c8e6c9;}
+  .review-item{border-bottom:1px solid #eceff1;padding:14px 0;}
+  .exp{background:#f1f8e9;border-left:4px solid var(--hijau);padding:10px;margin-top:8px;font-size:14px;}
+  .trik{background:#e8f5e9;border:1px solid #a5d6a7;border-radius:8px;padding:10px 14px;margin:6px 0;font-size:14px;}
+  .muted{color:#607d8b;font-size:13px;}
+  .sticky{position:sticky;top:0;background:var(--bg);z-index:9;padding:8px 0;}
+  .rowflex{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;}
+  .paket{display:inline-block;width:52px;padding:10px 0;text-align:center;border:2px solid #cfd8dc;border-radius:10px;cursor:pointer;font-weight:bold;background:#fff;}
+  .paket:hover{border-color:var(--biru2);background:#e3f2fd;}
+  .paket.sel{border-color:var(--biru2);background:var(--biru2);color:#fff;}
+  .tips{background:#fff8e1;border:1px solid #ffe082;border-radius:8px;padding:10px 14px;font-size:14px;margin:8px 0;}
+</style>
+</head>
+<body>
+<div class="container">
+
+<!-- START -->
+<div id="start" class="card">
+  <h1>🎯 Tryout SKD CASN 2026 — Pilih Paket (1–15)</h1>
+  <p>Mengikuti kisi-kisi <b>KepmenPANRB Nomor 674 Tahun 2026</b>: 110 soal (TWK 30 · TIU 35 · TKP 45), <b>100 menit</b>, nilai ambang batas <b>TWK 65 · TIU 80 · TKP 166</b> (benar = 5; TKP tiap opsi bernilai 1–5).</p>
+  <p>Tiap paket berbeda: <b>soal TIU numerik dibangkitkan khusus per paket</b> (angka & pola berbeda), dan urutan soal/opsi TWK–TKP diacak.</p>
+  <h3>Pilih paket:</h3>
+  <div id="paketList"></div>
+  <div style="margin-top:10px;">
+    <button class="btn" id="btnStart" onclick="mulai()" disabled>▶ Mulai Tryout</button>
+    <span class="muted" id="paketInfo"></span>
+  </div>
+  <div class="tips" style="margin-top:12px;">
+    📌 <b>Cara kerja cepat:</b> TWK ±30 detik/soal · TIU numerik maks 90 detik (jika buntu, tandai dan lewati) · TKP ±40 detik/soal dan <b>tidak pernah dikosongkan</b> (kosong = 0, opsi terlemah pun bernilai 1). Pembahasan + trik cepat muncul setelah tes selesai.
+  </div>
+</div>
+
+<!-- EXAM -->
+<div id="exam" class="hidden">
+  <div class="sticky">
+    <div class="card" style="padding:10px 16px;">
+      <div class="rowflex">
+        <div><span class="badge bTWK">TWK</span> <span class="badge bTIU">TIU</span> <span class="badge bTKP">TKP</span> &nbsp; Paket <b id="paketNo"></b> · Soal <b id="curNo">1</b>/110</div>
+        <div>⏱ <span id="timer">100:00</span></div>
+        <div>
+          <button class="btn small" onclick="nav(-1)">◀ Sebelumnya</button>
+          <button class="btn small" onclick="nav(1)">Berikutnya ▶</button>
+          <button class="btn small success" onclick="konfirmasiSelesai()">✓ Selesai</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="card" id="qcard"></div>
+  <div class="card">
+    <b>Navigasi Jawaban</b>
+    <div class="grid" id="grid"></div>
+    <div class="muted">Hijau = sudah dijawab. Jawaban bisa diubah selama waktu tersisa.</div>
+  </div>
+</div>
+
+<!-- KONFIRMASI -->
+<div id="confirmBox" class="card hidden">
+  <h2>Akhiri tes?</h2>
+  <p id="confirmMsg"></p>
+  <button class="btn success" onclick="submit(false)">Ya, akhiri &amp; lihat hasil</button>
+  <button class="btn" onclick="document.getElementById('confirmBox').classList.add('hidden')">Kembali mengerjakan</button>
+</div>
+
+<!-- RESULT -->
+<div id="result" class="hidden"></div>
+</div>
+
+<script>
+// ================= RNG =================
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function pick(rng,arr){return arr[Math.floor(rng()*arr.length)];}
+function shuffle(arr,rng){const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function ri(rng,min,max){return min+Math.floor(rng()*(max-min+1));}
+
+// ================= BANK TWK (30) =================
+const TWK = [
+{m:"Nasionalisme",q:"Dalam pengadaan seragam kantor, tersedia produk dalam negeri yang memenuhi spesifikasi dengan harga sedikit lebih tinggi, dan produk impor yang lebih murah. Sikap ASN yang paling mencerminkan nasionalisme adalah…",o:["Memilih produk impor karena lebih murah","Memilih produk dalam negeri yang memenuhi spesifikasi sesuai ketentuan pengadaan","Menunda pembelian sampai harga produk lokal turun","Membeli separuh impor dan separuh lokal agar adil","Menyerahkan sepenuhnya keputusan kepada vendor"],a:1,e:"Nasionalisme: mendukung produk dalam negeri selama memenuhi spesifikasi dan sesuai ketentuan pengadaan."},
+{m:"Nasionalisme",q:"Seorang ASN ditugasi di luar negeri. Sikap yang paling mencerminkan nasionalisme adalah…",o:["Menutup diri dari pergaulan internasional","Menonjolkan kebiasaan negara sendiri di setiap kesempatan","Bekerja profesional, bersikap sopan, dan memperkenalkan budaya bangsa secara positif","Mengikuti seluruh kebiasaan lokal tanpa pertimbangan","Hanya bergaul dengan sesama warga negara Indonesia"],a:2,e:"Menjaga nama baik bangsa lewat kerja profesional dan memperkenalkan budaya dengan cara positif."},
+{m:"Nasionalisme",q:"Wujud nasionalisme seorang ASN dalam pekerjaan sehari-hari terutama ditunjukkan melalui…",o:["Sering memakai atribut bendera di meja kerja","Mengutamakan kepentingan bangsa dan negara di atas kepentingan pribadi maupun kelompok","Kritik keras terhadap produk asing","Menolak semua kerja sama dengan pihak luar negeri","Rajin mengikuti upacara bendera"],a:1,e:"Inti nasionalisme: mendahulukan kepentingan bangsa dan negara, diwujudkan lewat kerja, bukan simbol."},
+{m:"Nasionalisme",q:"Rekan kerja menyarankan agar dokumen resmi instansi ditulis dalam bahasa asing agar terlihat 'berkelas'. Sikap yang paling tepat adalah…",o:["Mengikuti saran itu karena bersifat teknis","Menolaknya dengan menjelaskan bahwa Bahasa Indonesia adalah bahasa negara sesuai Pasal 36 UUD 1945 dan wajib dipakai dalam dokumen resmi","Membuat dokumen dwibahasa untuk semua surat","Membiarkan saja karena tidak berpengaruh pada layanan","Melaporkan rekan itu ke atasan"],a:1,e:"Bahasa negara diatur Pasal 36 UUD 1945; dokumen resmi wajib Bahasa Indonesia sesuai kaidah."},
+{m:"Integritas",q:"Atasan meminta Anda mengubah angka realisasi kinerja agar laporan tampak mencapai target. Tindakan paling mencerminkan integritas adalah…",o:["Mengikuti karena tanggung jawab ada pada atasan","Mengubah angka tetapi menyimpan bukti perintah","Menolak dengan sopan, menjelaskan risikonya, dan melapor ke inspektorat bila tetap dipaksa","Pura-pura tidak tahu","Mengundurkan diri agar tidak terlibat"],a:2,e:"Menolak pemalsuan secara santun dan menempuh jalur resmi bila dipaksa."},
+{m:"Integritas",q:"Anda menerima paket mewah dari vendor yang pengadaannya sedang Anda proses, dengan catatan 'ucapan terima kasih'. Sikap yang tepat adalah…",o:["Menerima karena proses belum selesai","Menerima lalu membagikannya ke rekan satu bagian","Menolak dengan sopan dan melaporkannya sebagai gratifikasi ke unit pengendali gratifikasi","Menerima asalkan nilainya kecil","Menitipkan paket itu ke atasan"],a:2,e:"Pemberian terkait jabatan = gratifikasi apa pun nilainya: tolak, dan bila tidak bisa, lapor."},
+{m:"Integritas",q:"Rekan menawarkan 'titip absen' saat Anda izin sakit. Sikap yang mencerminkan integritas adalah…",o:["Menerima tawaran karena sering dilakukan orang","Menolak dan tetap melaporkan izin secara resmi","Menolak tetapi menawarkan bantuan titip absen lain kali","Menerima hanya jika hanya satu hari","Meminta rekan lain yang melakukannya"],a:1,e:"Kejujuran administrasi: izin dilaporkan resmi, bukan diakali absen palsu."},
+{m:"Integritas",q:"Anda menemukan bahwa vendor tidak sengaja menerima pembayaran lebih dari nilai tagihan. Tindakan yang tepat adalah…",o:["Membiarkan karena kesalahan vendor","Menyimpan selisihnya untuk kas rapat","Melaporkan dan mengembalikan selisih pembayaran sesuai prosedur","Mengembalikan diam-diam tanpa catatan","Menunggu vendor menyadarinya"],a:2,e:"Selisih pembayaran negara dikembalikan dan dilaporkan resmi, bukan disimpan."},
+{m:"Integritas",q:"Anda menjadi panitia pengadaan dan ternyata salah satu peserta tender adalah saudara kandung Anda. Tindakan yang paling tepat adalah…",o:["Melanjutkan karena Anda yakin adil","Menyembunyikan hubungan itu","Menyatakan potensi konflik kepentingan dan meminta dikeluarkan dari proses penilaian","Melanjutkan tetapi menandai berkas saudara Anda","Mengundurkan diri dari semua pekerjaan"],a:2,e:"Konflik kepentingan dikelola dengan transparansi: deklarasikan dan mundur dari proses yang bersinggungan."},
+{m:"Bela Negara",q:"Berikut yang <b>bukan</b> termasuk nilai dasar bela negara menurut UU Nomor 23 Tahun 2019 adalah…",o:["Cinta tanah air","Setia kepada Pancasila sebagai ideologi negara","Rela berkorban untuk bangsa dan negara","Loyal kepada organisasi tempat bekerja di atas kepentingan negara","Kemampuan awal bela negara"],a:3,e:"Lima nilai dasar: cinta tanah air, sadar berbangsa-bernegara, setia Pancasila, rela berkorban, kemampuan awal bela negara."},
+{m:"Bela Negara",q:"Wujud bela negara yang paling tepat bagi seorang ASN adalah…",o:["Ikut latihan tempur TNI","Bekerja jujur, profesional, dan mengabdi sesuai jabatan untuk masyarakat","Mengikuti organisasi paramiliter","Menolak bekerja sama dengan negara lain","Menjadi sukarelawan di semua kegiatan militer"],a:1,e:"Bela negara ASN = melayani masyarakat jujur dan profesional sesuai perannya."},
+{m:"Bela Negara",q:"Yang dimaksud 'kemampuan awal bela negara' adalah…",o:["Kemampuan menggunakan senjata api","Penguasaan ilmu militer setara prajurit","Potensi dan kesiapan fisik serta psikis setiap warga negara untuk mendarmabaktikan diri bagi bangsa dan negara","Kewajiban wajib militer bagi laki-laki dewasa","Kemampuan memimpin pasukan"],a:2,e:"Kesiapan fisik-psikis mendarmabaktikan diri, bukan kemampuan tempur."},
+{m:"Bela Negara",q:"Beredar pesan berantai berisi disinformasi yang memecah belah masyarakat. Sikap bela negara yang tepat adalah…",o:["Meneruskannya agar orang lain tahu","Mengabaikan dan membiarkan orang lain menilai","Memverifikasi, tidak menyebarkan, dan memberikan klarifikasi berbasis data","Membalas pesan dengan informasi berlawanan tanpa sumber","Keluar dari grup percakapan"],a:2,e:"Ancaman nonmiliter ditangkal dengan verifikasi + klarifikasi berbasis data."},
+{m:"Pancasila",q:"Sebuah rancangan peraturan daerah mewajibkan seluruh pegawai pemda mengenakan busana keagamaan dari satu agama tertentu. Jika ditinjau dari kedudukan Pancasila, sikap yang paling tepat adalah…",o:["Menyetujui karena termasuk wewenang otonomi daerah","Menyetujui bila didukung mayoritas DPRD","Menerapkan hanya bagi pegawai baru","Mengubah rancangan karena bertentangan dengan nilai Pancasila, terutama kebebasan beragama dan Persatuan Indonesia","Menyerahkan keputusan kepada masing-masing kepala dinas"],a:3,e:"Pancasila sumber segala sumber hukum (Pasal 2 UU 12/2011): perda tak boleh bertentangan dengan nilainya."},
+{m:"Pancasila",q:"Kedudukan Pancasila sebagai staatsfundamentalnorm berarti…",o:["Pancasila setara dengan undang-undang biasa","Pancasila adalah sumber dari segala sumber hukum negara","Pancasila hanya pedoman hidup pribadi warga negara","Pancasila dapat diubah dengan referendum","Pancasila berlaku hanya bagi pegawai negeri"],a:1,e:"Kedudukan tertinggi: semua peraturan bersumber dan tidak boleh bertentangan dengan Pancasila."},
+{m:"Pancasila",q:"Pengamalan sila kedua Pancasila di lingkungan kerja paling tepat tercermin melalui…",o:["Mengadakan acara keagamaan setiap bulan","Memperlakukan semua pegawai dan pelayan secara setara dan manusiawi tanpa diskriminasi","Membentuk kelompok berdasarkan asal daerah","Menyumbang untuk kegiatan sosial hanya dari pegawai senior","Memaksa semua pegawai mengikuti kegiatan keagamaan tertentu"],a:1,e:"Sila kedua diwujudkan dengan perlakuan setara dan manusiawi."},
+{m:"Pancasila",q:"Rumusan Pancasila yang sah dan berlaku sebagai dasar negara tercantum dalam…",o:["Piagam Jakarta 22 Juni 1945","Pidato Ir. Soekarno 1 Juni 1945","Pembukaan UUD 1945 alinea keempat","Keputusan PPKI tanggal 18 Agustus 1945","Ketetapan MPR tahun 1978"],a:2,e:"Rumusan sah: alinea keempat Pembukaan UUD 1945."},
+{m:"UUD 1945",q:"Pasal 28I ayat (1) UUD 1945 memuat hak yang tidak dapat dikurangi dalam keadaan apa pun. Yang <b>tidak</b> termasuk dalam daftar tersebut adalah…",o:["Hak untuk hidup","Hak untuk tidak disiksa","Hak untuk tidak diperbudak","Hak untuk menyatakan pendapat","Hak untuk tidak dituntut atas dasar hukum yang berlaku surut"],a:3,e:"Hak menyatakan pendapat dijamin Pasal 28E(3) dan dapat dibatasi via 28J(2); bukan bagian 28I(1)."},
+{m:"UUD 1945",q:"Ketentuan bahwa lambang negara ialah Garuda Pancasila dengan semboyan Bhinneka Tunggal Ika diatur dalam UUD 1945…",o:["Pasal 35","Pasal 36","Pasal 36A","Pasal 36B","Pasal 36C"],a:2,e:"Urutan hafalan: 35 bendera, 36 bahasa, 36A lambang, 36B lagu, 36C diatur UU."},
+{m:"UUD 1945",q:"UUD 1945 telah mengalami amandemen sebanyak empat kali. Amandemen terakhir dilakukan pada tahun…",o:["1999","2000","2001","2002","2003"],a:3,e:"1999, 2000, 2001, 2002 — setelah itu belum pernah diamandemen lagi."},
+{m:"UUD 1945",q:"Lembaga negara yang berwenang menguji undang-undang terhadap Undang-Undang Dasar 1945 adalah…",o:["Mahkamah Agung","Mahkamah Konstitusi","Komisi Yudisial","Dewan Perwakilan Rakyat","Dewan Perwakilan Daerah"],a:1,e:"Pasal 24C: MK menguji UU terhadap UUD (judicial review)."},
+{m:"NKRI",q:"Inti wawasan Nusantara sebagai cara pandang bangsa adalah…",o:["Memprioritaskan kepentingan daerah masing-masing","Melihat diri dan lingkungan bangsa sebagai satu kesatuan wilayah dan politik berdasarkan Pancasila dan UUD 1945","Mengutamakan hubungan dengan negara adidaya","Menjadikan kepulauan sebagai batas alami untuk memisah diri","Menggabungkan wilayah dengan negara tetangga berketurunan sama"],a:1,e:"Satu kesatuan wilayah, bangsa, dan tujuan berdasarkan Pancasila dan UUD 1945."},
+{m:"NKRI",q:"Sumpah Pemuda yang ditegaskan pada 28 Oktober 1928 memperkuat persatuan Indonesia melalui semangat…",o:["Satu nusa, satu bangsa, dan satu bahasa: Indonesia","Satu agama, satu bahasa, satu adat","Satu daerah, satu suku, satu budaya","Satu wilayah, satu pemerintahan, satu hukum","Satu bangsa, satu raja, satu negara"],a:0,e:"28 Oktober 1928: satu tanah air, satu bangsa, satu bahasa."},
+{m:"Bhinneka Tunggal Ika",q:"Semboyan Bhinneka Tunggal Ika berasal dari kitab…",o:["Negarakertagama","Sutasoma","Pararaton","Arjunawiwaha","Bharatayuddha"],a:1,e:"Kitab Sutasoma karya Mpu Tantular (Majapahit)."},
+{m:"Bhinneka Tunggal Ika",q:"Menjelang hari raya keagamaan rekan Anda yang berbeda iman, sikap yang paling tepat adalah…",o:["Bersikap biasa karena itu urusan pribadinya","Mengucapkan selamat secara tulus sebagai bentuk penghormatan","Menghindari pembicaraan soal agama","Menunggu rekan itu menyapa lebih dulu","Menolak mengucapkan karena berbeda keyakinan"],a:1,e:"Memberi selamat = penghormatan keragaman, bukan mengikuti keyakinan orang lain."},
+{m:"Bahasa Indonesia",q:"Kalimat yang paling efektif adalah…",o:["Para hadirin sekalian dimohon untuk berdiri","Peserta yang terlambat tidak diperkenankan masuk ruang ujian","Bagi peserta yang terlambat tidak diperkenankan masuk","Agar supaya tertib, peserta harus antre","Sejak dari pagi peserta sudah menunggu di depan ruangan"],a:1,e:"Hapus pleonasme (para hadirin, agar supaya, sejak dari) dan pastikan ada subjek (jangan diawali 'bagi')."},
+{m:"Bahasa Indonesia",q:"Kata yang penulisannya sesuai kaidah baku adalah…",o:["apotik","analisa","praktik","kwalitas","jadual"],a:2,e:"Baku KBBI: apotek, analisis, praktik, kualitas, jadwal."},
+{m:"Bahasa Indonesia",q:"Penulisan yang sesuai kaidah adalah…",o:["Para pegawai di rumahkan sementara","Para pegawai dirumahkan sementara","Para pegawai di-rumahkan sementara","Para pegawai dirumah-kan sementara","Para pegawai di dirumahkan sementara"],a:1,e:"Awalan di- (pasif) ditulis serangkai; kata depan 'di' (tempat) dipisah."},
+{m:"Bahasa Indonesia",q:"<i>Bacaan:</i> 'Angka putus sekolah di Kabupaten X turun dari 8% menjadi 5% setelah program bus sekolah gratis berjalan. Kepala dinas menyatakan program itu satu-satunya penyebab penurunan. Pada periode sama, kabupaten itu juga membuka dua SMP baru di kecamatan terpencil.' Penilaian yang paling tepat terhadap pernyataan kepala dinas adalah…",o:["Benar karena penurunan terjadi setelah program berjalan","Salah karena bus sekolah tidak berpengaruh","Benar karena angkanya turun tiga poin persen","Tidak dapat dinilai karena tidak ada data","Terlalu kuat karena ada faktor lain dalam teks, yaitu dua SMP baru, yang juga dapat berpengaruh"],a:4,e:"Klaim 'satu-satunya penyebab' tidak didukung teks karena ada faktor lain pada periode sama."},
+{m:"Bahasa Indonesia",q:"Penulisan yang sesuai kaidah adalah…",o:["non aktif","non-aktif","nonaktif","non aktip","nongaktif"],a:2,e:"Prefiks 'non-' ditulis serangkai: nonaktif."}
+];
+
+// ================= BANK TIU VERBAL + FIGURAL (20) =================
+const TIUV = [
+{m:"Silogisme",q:"Semua ASN wajib mengikuti pelatihan dasar CPNS. Sebagian ASN adalah perawat. Kesimpulan yang <i>pasti</i> benar adalah…",o:["Semua perawat wajib mengikuti pelatihan dasar","Sebagian perawat wajib mengikuti pelatihan dasar","Tidak ada perawat yang wajib pelatihan dasar","Semua peserta pelatihan dasar adalah perawat","Semua wajib pelatihan dasar adalah ASN"],a:1,e:"TRIK: kesimpulan 'pasti benar' dari premis 'sebagian' selalu 'sebagian'. Hindari opsi 'semua'."},
+{m:"Silogisme",q:"Semua lulusan akademi mendapat surat tugas. Tuti tidak mendapat surat tugas. Kesimpulan yang pasti benar adalah…",o:["Tuti lulusan akademi","Tuti bukan lulusan akademi","Tuti gagal seleksi","Semua yang mendapat surat tugas adalah lulusan akademi","Tidak dapat ditarik kesimpulan"],a:1,e:"TRIK modus tollens: A→B, ¬B → ¬A. Opsi yang membalik premis (B→A) adalah jebakan."},
+{m:"Silogisme",q:"Semua manajer memiliki kartu parkir VIP. Sebagian staf memiliki kartu parkir VIP. Kesimpulan yang pasti benar adalah…",o:["Semua pemegang kartu VIP adalah manajer","Sebagian pemegang kartu VIP adalah manajer","Sebagian manajer adalah staf","Tidak ada staf yang punya kartu VIP","Semua staf punya kartu VIP"],a:1,e:"TRIK: 'semua A punya B' menjamin 'sebagian pemilik B adalah A' (selama A ada), tapi tidak sebaliknya."},
+{m:"Silogisme",q:"Semua dokumen rahasia disimpan di lemari besi. Dokumen X disimpan di lemari besi. Kesimpulan yang tepat adalah…",o:["Dokumen X pasti rahasia","Dokumen X pasti bukan rahasia","Tidak dapat dipastikan dokumen X rahasia atau tidak","Dokumen X adalah surat keputusan","Semua isi lemari besi rahasia"],a:2,e:"TRIK: jangan tertipu affirming the consequent. Lemari besi bisa berisi dokumen biasa."},
+{m:"Penalaran Induktif",q:"Data lima unit kerja selama tiga tahun: pada 4 dari 5 unit, produktivitas naik setelah pelatihan standar layanan baru. Kesimpulan yang paling mungkin benar adalah…",o:["Pelatihan itu menjamin kenaikan produktivitas","Unit yang tidak naik pasti salah mengikuti pelatihan","Pelatihan itu cenderung meningkatkan produktivitas unit kerja","Produktivitas tidak ada hubungannya dengan pelatihan","Semua unit pasti naik tahun depan"],a:2,e:"TRIK penalaran induktif: pilih kesimpulan berhati-hati ('cenderung', 'cenderung lebih'). Jawaban mutlak = jebakan."},
+{m:"Penalaran Induktif",q:"Pemantauan satu divisi: pekerja yang tidur kurang dari 6 jam melakukan 3 kali lebih banyak kesalahan input dibanding yang tidur cukup. Kesimpulan paling tepat adalah…",o:["Kurang tidur pasti menyebabkan kesalahan input","Pekerja yang tidur cukup cenderung lebih sedikit melakukan kesalahan input","Tidur adalah satu-satunya faktor kesalahan","Kesalahan input tidak ada kaitannya dengan tidur","Semua pekerja harus tidur 8 jam"],a:1,e:"TRIK: data hanya menunjukkan korelasi — jangan pilih sebab-akibat pasti atau 'satu-satunya faktor'."},
+{m:"Penalaran Induktif",q:"Catatan penjualan toko tiga tahun terakhir selalu naik pada bulan liburan sekolah dan turun pada bulan biasa. Kesimpulan yang paling mungkin benar adalah…",o:["Penjualan akan terus naik setiap bulan","Penjualan cenderung naik pada musim liburan sekolah","Liburan adalah satu-satunya penentu penjualan","Bulan biasa tidak memiliki pembeli","Toko akan bangkrut"],a:1,e:"TRIK: pola berulang → kesimpulan umum berhati-hati, bukan prediksi mutlak."},
+{m:"Penalaran Induktif",q:"Survei terhadap 500 pegawai (respon 80%) menunjukkan 70% memilih kehadiran kantor penuh pagi hari. Kesimpulan yang paling tepat adalah…",o:["Semua pegawai menyukai WFO pagi","Sebagian besar pegawai yang merespons menyukai WFO pagi","70% pegawai tidak bekerja","Survei tidak sah","Kehadiran pagi harus diwajibkan"],a:1,e:"TRIK: kesimpulan survei dibatasi pada responden; pakai 'sebagian besar', bukan 'semua'."},
+{m:"Penalaran Analitis",q:"Lima pegawai (Ani, Budi, Citra, Dedi, Eka) presentasi satu per hari, Senin–Jumat. Citra Kamis. Ani sebelum Budi. Dedi tepat sehari sebelum Eka. Budi bukan Senin. Siapa yang presentasi hari Jumat?",o:["Ani","Budi","Citra","Dedi","Eka"],a:1,e:"TRIK: buat garis Senin–Jumat, tempatkan dulu constraint paling kaku (pasangan berurutan, hari terlarang), lalu uji dua kemungkinan; bila semua kemungkinan menghasilkan orang yang sama, itulah jawaban pastinya."},
+{m:"Penalaran Analitis",q:"Empat rapat (B, C, D, A) dijadwalkan Senin–Kamis, satu rapat per hari. B sebelum C. D tepat sehari sebelum A. C bukan Kamis. A bukan Senin. Rapat B dilaksanakan hari…",o:["Senin","Selasa","Rabu","Kamis","Tidak dapat ditentukan"],a:0,e:"TRIK: daftar semua posisi pasangan D–A, coret yang membuat C jatuh di hari terlarang; sisanya pasti satu-satunya susunan."},
+{m:"Penalaran Analitis",q:"Empat pelari (R, P, S, T) finis tanpa posisi seri. T finis sebelum S. P finis setelah R. T finis sebelum R. S bukan finis pertama. Siapa yang pasti finis pertama?",o:["R","P","S","T","Tidak dapat ditentukan"],a:3,e:"TRIK: rangkai rantai 'sebelum' (T<R<P, T<S), lalu cek siapa yang mendahului semua; constraint 'bukan pertama' mengunci sisanya."},
+{m:"Penalaran Analitis",q:"Lima divisi menempati lantai 1–5: Akuntansi, Keuangan, TI, Umum, SDM. TI di lantai 3. Umum tepat satu lantai di atas TI. SDM di lantai 5. Akuntansi tepat satu lantai di atas Keuangan. Keuangan berada di lantai…",o:["1","2","3","4","5"],a:0,e:"TRIK: isikan dulu yang posisinya pasti (TI=3, Umum=4, SDM=5), lalu pasangkan dua yang tersisa dengan constraint pasangan."},
+{m:"Analogi Figural",q:"Gambar 1: <b>persegi besar berisi segitiga kecil</b>. Gambar 2: <b>segitiga besar berisi persegi kecil</b>. Gambar 3: <b>lingkaran besar berisi persegi kecil</b>. Dengan hubungan yang sama, Gambar 4 seharusnya…",o:["Persegi besar berisi lingkaran kecil","Lingkaran besar berisi lingkaran kecil","Lingkaran kecil berisi persegi besar","Persegi kecil berisi lingkaran besar","Segitiga besar berisi lingkaran kecil"],a:0,e:"TRIK: tulis atribut tiap gambar (luar/dalam, besar/kecil) lalu cari transformasinya — di sini luar↔dalam bertukar, ukuran tetap."},
+{m:"Analogi Figural",q:"Sebuah panah dalam kotak berputar 90° searah jarum jam pada setiap gambar. Gambar 1: <b>↑</b>, Gambar 2: <b>→</b>, Gambar 3: <b>↓</b>. Gambar 4 dan Gambar 5 berturut-turut adalah…",o:["← lalu ↑","↑ lalu ←","← lalu ↓","↓ lalu ↑","→ lalu ←"],a:0,e:"TRIK: hafal siklus rotasi 90° CW: atas→kanan→bawah→kiri→atas."},
+{m:"Analogi Figural",q:"●●▲ : ▲●●  ::  ■■● : ?",o:["●■■","■●■","■■●","●●■","■●●"],a:0,e:"TRIK: bandingkan posisi simbol antara gambar 1 dan 2 → pola rotasi satu posisi (terakhir ke depan), terapkan pada gambar 3."},
+{m:"Analogi Figural",q:"○○○□ : □○○○  ::  △△□△ : ?",o:["△△△□","□△△△","△□△△","□□△△","△△△△"],a:0,e:"TRIK: sama — simbol terakhir pindah ke depan: △△□△ → △△△□."},
+{m:"Penalaran Matriks",q:"Setiap sel matriks berisi sejumlah titik dan sebuah panah:<br><table><tr><th></th><th>Kol 1</th><th>Kol 2</th><th>Kol 3</th></tr><tr><td><b>Baris 1</b></td><td>2 titik ↑</td><td>3 titik →</td><td>4 titik ↓</td></tr><tr><td><b>Baris 2</b></td><td>3 titik →</td><td>4 titik ↓</td><td>5 titik ←</td></tr><tr><td><b>Baris 3</b></td><td>4 titik ↓</td><td>5 titik ←</td><td>?</td></tr></table>Sel kosong berisi…",o:["5 titik, panah ke atas","6 titik, panah ke kanan","6 titik, panah ke atas","5 titik, panah ke kiri","6 titik, panah ke bawah"],a:2,e:"TRIK: matriks punya 2+ aturan. Cek atribut satu per satu: jumlah titik (+1 per langkah) dan arah panah (rotasi 90° per kolom). Opsi yang benar di satu atribut saja = jebakan."},
+{m:"Penalaran Matriks",q:"Setiap sel memuat satu bentuk dan satu jumlah garis:<br><table><tr><th></th><th>Kol 1</th><th>Kol 2</th><th>Kol 3</th></tr><tr><td><b>Baris 1</b></td><td>● dengan 1 garis</td><td>■ dengan 2 garis</td><td>▲ dengan 3 garis</td></tr><tr><td><b>Baris 2</b></td><td>■ dengan 2 garis</td><td>▲ dengan 3 garis</td><td>● dengan 1 garis</td></tr><tr><td><b>Baris 3</b></td><td>▲ dengan 3 garis</td><td>● dengan 1 garis</td><td>?</td></tr></table>Sel kosong berisi…",o:["● dengan 2 garis","■ dengan 1 garis","■ dengan 2 garis","▲ dengan 2 garis","■ dengan 3 garis"],a:2,e:"TRIK: bentuk bergeser satu posisi per baris; setiap bentuk membawa atribut tetapnya (●=1, ■=2, ▲=3)."},
+{m:"Penalaran Matriks",q:"Setiap sel memuat kotak terisi (■) atau kosong (□):<br><table><tr><th></th><th>Kol 1</th><th>Kol 2</th><th>Kol 3</th></tr><tr><td><b>Baris 1</b></td><td>■</td><td>□</td><td>■</td></tr><tr><td><b>Baris 2</b></td><td>□</td><td>■</td><td>□</td></tr><tr><td><b>Baris 3</b></td><td>■</td><td>□</td><td>?</td></tr></table>Sel kosong berisi…",o:["■","□","■■","□■","tidak ada pola"],a:0,e:"TRIK: pola papan catur — sel bersebelahan berbeda, diagonal sama: baris 3 = ■ □ ■."},
+{m:"Penalaran Matriks",q:"Setiap sel memuat panah:<br><table><tr><th></th><th>Kol 1</th><th>Kol 2</th><th>Kol 3</th></tr><tr><td><b>Baris 1</b></td><td>↑</td><td>↑</td><td>↑</td></tr><tr><td><b>Baris 2</b></td><td>→</td><td>→</td><td>→</td></tr><tr><td><b>Baris 3</b></td><td>↓</td><td>↓</td><td>?</td></tr></table>Sel kosong berisi…",o:["↑","→","↓","←","↑ dan ↓"],a:2,e:"TRIK: cek konsistensi per baris dulu — satu baris satu arah → sel kosong = ↓."}
+];
+
+// ================= BANK TKP (45) =================
+const TKP = [
+{m:"Pelayanan Publik",q:"Sepuluh menit sebelum loket tutup, warga yang datang dari jauh mengurus berkas tetapi satu dokumennya kurang. Sikap Anda…",o:["Menyampaikan loket hampir tutup dan memintanya datang lagi besok","Memeriksa berkasnya, menjelaskan dokumen yang kurang, dan menawarkan cara melengkapinya paling mudah, misalnya dikirim menyusul bila aturan membolehkan","Menerima berkas tanpa dokumen itu agar warga tidak kecewa","Meminta warga bertanya ke petugas lain","Memberi daftar persyaratan tertulis lalu menutup loket"],sc:[2,5,1,4,3],e:"Melayani tuntas tanpa melanggar aturan + menawarkan solusi = nilai 5."},
+{m:"Pelayanan Publik",q:"Seorang warga sudah tiga kali melaporkan masalah yang sama tetapi belum ditangani. Ia datang lagi dengan wajah kecewa. Anda…",o:["Meminta warga bersabar karena antrean pengaduan panjang","Meminta maaf, mencatat ulang, menelusuri penyebab keterlambatan, dan memberi estimasi waktu penyelesaian","Menyarankan warga mengadu lewat media sosial agar cepat ditangani","Menjelaskan bahwa keterlambatan bukan kesalahan Anda","Mencatat ulang lalu meminta warga menunggu kabar"],sc:[3,5,1,2,4],e:"Empati + tindakan nyata + kepastian waktu = 5."},
+{m:"Pelayanan Publik",q:"Warga pengguna kursi roda kesulitan masuk ke ruang layanan yang hanya berlantai tangga. Anda…",o:["Menunggu keluarganya membantu naik","Melayaninya di titik yang mudah diakses dan mengusulkan fasilitas aksesibilitas permanen kepada pimpinan","Memintanya datang dengan pendamping","Melayani sementara di luar gedung setiap kali ada yang butuh","Meminta ia menunggu karena gedung memang belum aksesibel"],sc:[2,5,3,4,1],e:"Solusi kasus sekaligus akar masalah (usulan fasilitas) = 5."},
+{m:"Pelayanan Publik",q:"Antrean panjang dan tiba-tiba sistem layanan mati. Anda…",o:["Menunggu tim IT memperbaiki tanpa berbuat apa-apa","Menginformasikan keadaan ke warga, melayani pencatatan manual sementara sesuai ketentuan, dan mengkoordinasikan perbaikan dengan IT","Menutup loket hingga sistem normal","Melanjutkan melayani seolah tidak ada gangguan","Meminta warga datang besok"],sc:[2,5,1,3,4],e:"Jaga layanan tetap jalan dalam batas ketentuan + koordinasi perbaikan = 5."},
+{m:"Pelayanan Publik",q:"Pengaduan warga tentang layanan unit Anda viral di media sosial. Anda…",o:["Mengabaikannya karena viralitas akan hilang","Menjawab dengan empatik, mengajak ke jalur pengaduan resmi, menyelesaikan masalahnya, dan mengumumkan perbaikannya","Meminta warga menghapus unggahannya","Menunggu instruksi atasan sebelum berbuat apa pun","Membalas dengan menunjukkan kesalahan warga"],sc:[2,5,1,3,4],e:"Tangani masalah + jaga kepercayaan publik = 5; menekan pengaduan memperparah."},
+{m:"Pelayanan Publik",q:"Warga lanjut usia tidak memahami prosedur pengisian formulir dan bahasa petugas. Anda…",o:["Mempercepat proses agar antrean tidak menumpuk","Menjelaskan dengan pelan memakai bahasa sederhana dan membantu mengisi sesuai kewenangan","Menyerahkan brosur lalu menunggu di kursi","Memintanya pulang dan membawa orang yang paham prosedur","Meminta pegawai lain mengurusnya"],sc:[2,5,3,4,1],e:"Adaptasi bahasa + pendampingan = 5."},
+{m:"Pelayanan Publik",q:"Permohonan warga berada di luar kewenangan instansi Anda, tetapi ada instansi lain yang menangani. Anda…",o:["Menolak karena bukan kewenangan kita","Menjelaskan bahwa ini di luar kewenangan, lalu memandu ke instansi yang tepat beserta persyaratannya","Menerima permohonan agar warga senang","Menyuruh warga mencari sendiri informasinya","Menunggu atasan memutuskan"],sc:[2,5,1,4,3],e:"Jelas batas kewenangan + tetap melayani dengan memandu = 5."},
+{m:"Pelayanan Publik",q:"Seorang warga diam-diam menawarkan uang 'agar urusannya cepat'. Anda…",o:["Menerima karena mempercepat layanan","Menolak dengan tegas, menjelaskan layanan tidak berbiaya dan berjalan sesuai antrean, lalu melaporkan bila pola itu berulang","Menolak tanpa penjelasan apa pun","Menerima tetapi menyetor ke kas instansi","Menyampaikan kejadian hanya kepada rekan dekat"],sc:[1,5,3,2,4],e:"Tolak + edukasi + lapor bila pola berulang = 5."},
+{m:"Jejaring Kerja",q:"Dua anggota tim yang Anda koordinasikan sering berselisih sehingga proyek terhambat. Sikap Anda…",o:["Mengusulkan salah satunya dipindah ke unit lain","Melaporkan keduanya ke atasan agar ditegur","Memfasilitasi diskusi terbuka bersama keduanya untuk menyepakati pembagian tugas dan cara kerja","Membuat aturan bahwa tim tidak boleh berbeda pendapat","Mendukung pihak yang menurut Anda lebih benar"],sc:[4,3,5,2,1],e:"Selesaikan akar konflik sambil memelihara hubungan = 5."},
+{m:"Jejaring Kerja",q:"Tim Anda butuh data dari unit lain untuk laporan berjangka minggu depan, tetapi unit itu lambat merespons. Anda…",o:["Menunggu sampai data dikirim","Melaporkan keterlambatan unit itu ke atasan sejak awal","Menghubungi penanggung jawab data, menjelaskan kebutuhan dan tenggat, menyepakati waktu kirim, dan menawarkan bantuan bila perlu","Memakai data tahun lalu agar laporan selesai","Meminta rekan yang akrab dengan unit itu untuk mendesak"],sc:[1,2,5,4,3],e:"Komunikasi langsung + kesepakatan = 5; data tidak sahih = 1."},
+{m:"Jejaring Kerja",q:"Ada rekan baru yang terlihat kewalahan beradaptasi. Anda…",o:["Membiarkan agar ia belajar sendiri","Menceritakan kelemahannya ke rekan lain agar dipahami semua orang","Menawarkan pendampingan, membagikan konteks kerja, dan memperkenalkannya ke jaringan rekan","Menunggu atasan memberinya pendampingan formal","Meminta ia meniru cara kerja Anda persis"],sc:[2,1,5,4,3],e:"Pendampingan aktif + memperluas jejaring rekan = 5."},
+{m:"Jejaring Kerja",q:"Rapat tim berdebat panjang tanpa kesepakatan dan waktu hampir habis. Anda…",o:["Membiarkan diskusi berjalan sampai selesai alami","Merangkum titik persamaan, mengusulkan keputusan berbasis data, dan mengusulkan eskalasi ke atasan dengan opsi bila buntu","Menutup rapat tanpa keputusan","Mengikuti usulan yang paling lantang dibicarakan","Meminta rapat diulang pekan depan tanpa persiapan"],sc:[3,5,2,1,4],e:"Rangkum persamaan + keputusan berbasis data = 5."},
+{m:"Jejaring Kerja",q:"Anda perlu koordinasi rutin dengan instansi lain yang birokrasinya kaku. Anda…",o:["Menunggu instruksi lintas instansi dari atas","Mengeluhkan lambatnya instansi itu di rapat","Membangun komunikasi personal dengan titik lembarnya dan mengusulkan kesepakatan tertulis alur pertukaran data","Mengirim surat formal berulang-ulang","Meminta atasan menekan instansi itu"],sc:[2,1,5,4,3],e:"Bangun jejaring konstruktif + solusi kelembagaan = 5."},
+{m:"Jejaring Kerja",q:"Rekan yang pernah membantu Anda meminta bantuan pekerjaan tambahan, sedangkan tugas utama Anda padat. Anda…",o:["Menolak langsung karena tugas Anda penting","Menerima semua permintaannya meski tugas utama terganggu","Menjelaskan kapasitas Anda, membantu bagian yang mampu dibantu, dan menyepakati sisa pekerjaan yang realistis","Membiarkan pesannya tanpa jawaban","Menyarankan ia mencari orang lain"],sc:[1,2,5,4,3],e:"Seimbangkan hubungan tim dan tugas utama = 5."},
+{m:"Jejaring Kerja",q:"Kecepatan kerja salah satu rekan menurunkan capaian tenggat tim. Anda…",o:["Menandainya di rapat agar semua tahu","Melaporkan ke atasan tanpa berbicara dengannya","Mengobrol pribadi untuk mengenali hambatannya, lalu menawarkan pembagian ulang atau dukungan yang perlu","Mengambil alih semua pekerjaannya","Membiarkan agar ia belajar bertanggung jawab"],sc:[3,2,5,1,4],e:"Kenali hambatan + solusi yang menjaga martabat rekan = 5."},
+{m:"Jejaring Kerja",q:"Vendor bekerja sama proyek instansi sering mengajukan perubahan spesifikasi dadakan. Anda…",o:["Menerima semua permintaan agar kerja sama lancar","Menolak seluruh permintaan karena mengganggu","Menerima yang wajar, menolak yang menyimpang dengan alasan tertulis, dan mendokumentasikan setiap kesepakatan","Membiarkan vendor menentukan sendiri","Menyerahkan semua urusan vendor ke atasan"],sc:[3,1,5,2,4],e:"Fleksibel pada yang wajar, tegas pada ketentuan, terdokumentasi = 5."},
+{m:"Sosial Budaya",q:"Menjelang hari raya keagamaan rekan kerja Anda yang berbeda iman. Anda…",o:["Bersikap biasa karena itu urusan pribadinya","Mengucapkan selamat secara tulus sebagai bentuk penghormatan","Menghindari pembicaraan soal agama agar tidak salah paham","Menunggu rekan tersebut menyapa lebih dulu","Menolak mengucapkan karena berbeda keyakinan"],sc:[3,5,2,4,1],e:"Inisiatif menghormati keragaman = 5; menunggu disapa masih pasif."},
+{m:"Sosial Budaya",q:"Anda ditugasi ke daerah dengan adat istiadat yang sangat kental dan berbeda dari daerah asal Anda. Anda…",o:["Tetap berperilaku seperti biasa","Membatasi interaksi hanya saat bekerja","Mempelajari adat setempat, menyesuaikan sikap, dan meminta masukan tokoh setempat","Meminta pemindahan tugas","Mengikuti adat hanya bila ada pengawasan"],sc:[1,2,5,4,3],e:"Mau belajar + respons masukan lokal = 5."},
+{m:"Sosial Budaya",q:"Kantor mengadakan acara keagamaan lintas iman dan Anda diundang. Anda…",o:["Tidak datang tanpa kabar","Menghadir bila memungkinkan dan menghormati jalannya acara","Datang tetapi duduk sambil bekerja","Menolak dengan alasan keberagaman","Meminta acara hanya untuk yang seiman"],sc:[3,5,2,1,4],e:"Kehadiran = penghargaan keberagaman = 5."},
+{m:"Sosial Budaya",q:"Rekan senior memiliki kebiasaan sosial yang berbeda dan menurut Anda janggal. Anda…",o:["Menghindarinya","Mengejeknya bersama rekan lain","Mencari tahu konteks kebiasaan itu dan menghormatinya selama tidak merugikan","Melaporkannya ke bagian kepegawaian","Meminta ia berubah mengikuti kebiasaan Anda"],sc:[2,1,5,3,4],e:"Cari konteks + hormati = 5."},
+{m:"Sosial Budaya",q:"Dua rekan berkonflik karena salah satunya menyebut stereotip negatif tentang daerah asal rekan lain. Anda…",o:["Membiarkan mereka bereskan sendiri","Memisahkan mereka lalu mengingatkan bahwa stereotip merugikan dan memfasilitasi dialog yang menyejukkan","Mengambil pihak korban stereotip","Ikut tertawa agar situasi tidak canggung","Melaporkan keduanya ke atasan"],sc:[2,5,3,1,4],e:"Netralkan + edukasi + fasilitasi perbaikan = 5."},
+{m:"Sosial Budaya",q:"Dalam kegiatan di kantor, rekan-rekan berdiskusi memakai bahasa daerah setempat yang belum Anda kuasai. Anda…",o:["Meninggalkan diskusi","Meminta semua orang berbahasa Indonesia terus","Mengikuti dengan bahasa Indonesia dan mempelajari beberapa istilah dasar bahasa daerah untuk keakraban","Menunggu sampai ada yang menerjemahkan","Menyatakan keberatan karena merasa dikecualikan"],sc:[2,4,5,3,1],e:"Tetap terlibat + berusaha beradaptasi = 5."},
+{m:"Sosial Budaya",q:"Jadwal tugas lapangan bertabrakan dengan upacara adat penting di desa binaan yang selama ini Anda dampingi. Anda…",o:["Membatalkan keterlibatan di upacara tanpa kabar","Mengkoordinasikan ulang jadwal tugas atau mendelegasikan sebagian agar Anda dapat menghormati keduanya secara layak","Memilih tugas karena itu prioritas pekerjaan","Memilih upacara dan meninggalkan tugas","Meminta upacara dijadwalkan ulang"],sc:[2,5,3,1,4],e:"Solusi yang menghormati keduanya = 5."},
+{m:"Adaptasi Teknologi Informasi dan Komunikasi",q:"Kantor beralih ke aplikasi persuratan digital dan banyak rekan senior kesulitan memakainya. Anda…",o:["Tetap memakai cara manual karena lebih cepat bagi Anda","Mempelajari aplikasinya lalu menawarkan diri membantu rekan yang kesulitan","Menunggu pelatihan resmi sebelum memakainya","Memakai aplikasi hanya untuk pekerjaan sendiri","Menyampaikan ke atasan bahwa aplikasi menyulitkan"],sc:[1,5,3,4,2],e:"Pelajari + bantu rekan = 5."},
+{m:"Adaptasi Teknologi Informasi dan Komunikasi",q:"Dalam dua tahun, sistem kerja Anda sudah berganti aplikasi tiga kali. Anda…",o:["Protes setiap pergantian sistem","Menunggu sistem stabil baru mulai belajar","Berusaha cepat menguasai setiap sistem baru dan mendokumentasikan cara kerjanya agar mudah diajarkan","Memakai cara lama di samping aplikasi baru","Mengikuti hanya fitur yang diperintahkan atasan"],sc:[1,3,5,2,4],e:"Adaptasi cepat + dokumentasi untuk dibagikan = 5."},
+{m:"Adaptasi Teknologi Informasi dan Komunikasi",q:"Anda menerima surel yang meminta memasukkan kata sandi akun kantor ke tautan eksternal. Anda…",o:["Mengisi karena bentuknya mirip sistem kantor","Mengabaikan surel itu saja","Tidak mengklik tautan, melaporkan ke tim IT, dan mengingatkan rekan tentang indikasi phishing","Memforward surel ke grup agar semua menilai sendiri","Mencoba tautannya dengan akun pribadi dulu"],sc:[1,3,5,2,4],e:"Jangan klik + lapor + edukasi rekan = 5."},
+{m:"Adaptasi Teknologi Informasi dan Komunikasi",q:"Pihak tak berwenang meminta salinan data pegawai instansi Anda. Anda…",o:["Memberikan karena diminta dengan sopan","Memberikan sebagian data saja","Menolak dan merujuk prosedur perlindungan data serta melaporkan permintaan itu ke pihak berwenang","Menunggu ada perintah tertulis dari atasan","Meminta mereka mengurus sendiri ke bagian kepegawaian"],sc:[1,2,5,3,4],e:"Perlindungan data = keamanan TIK: tolak + lapor = 5."},
+{m:"Adaptasi Teknologi Informasi dan Komunikasi",q:"Ada rekan yang masih mengerjakan tugas manual padahal tersedia fitur otomatisasi yang ia belum kenal. Anda…",o:["Membiarkan karena itu haknya","Melaporkan kemampuan TIK rekan itu ke atasan","Menunjukkan cara pakai fitur itu dengan sabar dan menawarkan pendampingan sampai terbiasa","Membandingkan hasil kerjanya di depan tim","Mengerjakan otomatisasinya untuknya setiap kali"],sc:[2,1,5,3,4],e:"Transfer kemampuan = 5; menggantikan pekerjaannya tidak berkelanjutan."},
+{m:"Adaptasi Teknologi Informasi dan Komunikasi",q:"Fitur aplikasi kerja baru terasa membingungkan bagi Anda. Anda…",o:["Berhenti memakai aplikasi itu","Menunggu rekan mengajari","Membaca dokumentasi, mencoba di data uji, dan mengirim masukan perbaikan ke pengelola aplikasi","Memakai hanya fitur lama yang masih ada","Meminta aplikasi dikembalikan ke versi sebelumnya"],sc:[1,3,5,2,4],e:"Belajar mandiri + kontribusi perbaikan = 5."},
+{m:"Adaptasi Teknologi Informasi dan Komunikasi",q:"Besok ada rapat daring penting dengan pimpinan daerah. Persiapan Anda…",o:["Mengandalkan perangkat yang biasa dipakai tanpa cek","Menguji perangkat dan koneksi, menyiapkan materi, dan menyiapkan rencana cadangan bila teknologi gagal","Menyiapkan materi saja, teknologi nanti mengikuti","Meminta rapat dilakukan tatap muka saja","Meminta rekan yang paling pandai TIK yang mengurus semuanya"],sc:[2,5,3,1,4],e:"Uji perangkat + rencana cadangan = 5."},
+{m:"Adaptasi Teknologi Informasi dan Komunikasi",q:"Instansi mengusulkan digitalisasi arsip kantor yang masih manual. Anda…",o:["Menunggu menjadi kewajiban baru mulai mendukung","Menolak karena arsip manual sudah aman","Mengusulkan mulai dari arsip prioritas, menyusun prosedur sederhana, dan ikut mengoperasikan tahap percobaan","Menyerahkan seluruh usulan ke bagian IT tanpa keterlibatan","Menunggu contoh instansi lain terlebih dahulu"],sc:[1,2,5,3,4],e:"Usulan konkret + keterlibatan langsung = 5."},
+{m:"Profesionalisme",q:"Anda menemukan kesalahan angka pada laporan yang kemarin sudah dikirim ke pimpinan. Belum ada yang menyadarinya. Anda…",o:["Membiarkan karena belum ada yang menyadari","Segera mengirim laporan perbaikan disertai penjelasan, lalu menambah langkah pemeriksaan ulang sebelum laporan berikutnya dikirim","Menunggu sampai ada yang bertanya","Memperbaiki diam-diam berkas di arsip tanpa memberi tahu","Memberi tahu pimpinan lisan dan meminta arahan sebelum mengirim perbaikan"],sc:[1,5,3,2,4],e:"Jujur + cepat + cegah berulang = 5."},
+{m:"Profesionalisme",q:"Atasan memberi tugas mendadak bertenggat besok pagi, sementara tugas penting Anda belum selesai. Anda…",o:["Menolak karena tugas sebelumnya belum selesai","Menerima lalu mengerjakan keduanya seadanya","Menyampaikan kondisi pekerjaan saat ini, meminta arahan prioritas, lalu menyelesaikan sesuai kesepakatan","Menerima dan menunda tugas lama tanpa memberi tahu siapa pun","Meminta rekan mengerjakan tugas baru itu"],sc:[1,2,5,3,4],e:"Komunikasi beban kerja + keputusan prioritas bersama = 5."},
+{m:"Profesionalisme",q:"Anda mendapat tugas yang membutuhkan keahlian yang belum Anda kuasai. Anda…",o:["Menolak karena bukan keahlian Anda","Menerima lalu mengerjakan dengan cara semampunya saja","Menerima, mempelajari materinya, dan meminta arahan atau pendampingan dari yang lebih berpengalaman","Menerima dan menyembunyikan bagian yang tidak Anda kuasai","Meminta tugas itu dialihkan ke pegawai lain"],sc:[1,2,5,3,4],e:"Berani ambil tugas + belajar + minta bimbingan = 5."},
+{m:"Profesionalisme",q:"Anda menyadari kinerja Anda menurun karena masalah pribadi. Anda…",o:["Berusaha menyembunyikannya selama mungkin","Mengatur ulang kondisi diri, fokus menyelesaikan pekerjaan, dan bila berdampak menyampaikan keterbatasan sementara kepada atasan","Meminta cuti panjang","Menyalahkan suasana kantor","Menunggu masalah pribadi selesai dengan sendirinya"],sc:[2,5,3,1,4],e:"Tanggung jawab diri + komunikasi proporsional = 5."},
+{m:"Profesionalisme",q:"Arahan atasan menurut data Anda keliru dan berisiko merugikan instansi. Anda…",o:["Mengikuti karena ia atas Anda","Menolak frontal di depan rapat","Mengonfirmasi secara sopan dengan data Anda; bila arahan tetap berlaku, melaksanakan sambil mendokumentasikan keberatan secara resmi","Mengikuti tanpa komentar lalu menyalahkan atasan bila gagal","Melobi rekan-rekan menolak arahan itu"],sc:[1,2,5,3,4],e:"Sampaikan data secara sopan, patuh bila diputuskan, dokumentasikan = 5."},
+{m:"Profesionalisme",q:"Tenggat besok pagi dan pekerjaan Anda belum sepenuhnya selesai; seorang rekan menawarkan bantuan. Anda…",o:["Menolak agar terlihat mampu sendiri","Menerima seluruh bantuannya tanpa memeriksa hasilnya","Menerima bantuan secara terukur pada bagian yang jelas standarnya dan memeriksa hasil akhir sebelum dikirim","Menyerahkan seluruh pekerjaan kepadanya","Meminta ia diam-diam menandatangani bagian Anda"],sc:[2,4,5,1,3],e:"Terima bantuan dengan kendali mutu = 5."},
+{m:"Profesionalisme",q:"Instansi membutuhkan kompetensi baru yang belum ada di unit Anda. Anda…",o:["Menunggu dikirim berdiklat oleh instansi","Mencari pelatihan dan literaturnya, mempelajari, lalu menerapkannya pada pekerjaan dan membagikan ke rekan","Menunggu pegawai lain yang lebih dulu menguasai","Menganggapnya bukan urusan Anda","Meminta digaji lebih dulu sebelum belajar"],sc:[2,5,3,1,4],e:"Kompetensi mandiri yang dibagikan = 5."},
+{m:"Anti Radikalisme",q:"Di grup percakapan kantor, seorang rekan membagikan konten yang mengajak menolak Pancasila dan menganggap kelompok lain musuh. Anda…",o:["Mengabaikan karena itu urusan pribadinya","Keluar dari grup agar tidak ikut terseret","Membalas dengan keras agar ia malu","Mengingatkan secara baik-baik, dan bila berlanjut melaporkan ke atasan atau saluran pengaduan instansi","Menanyakan sumber konten untuk memastikan kebenarannya"],sc:[1,2,3,5,4],e:"Tegur baik-baik + jalur resmi bila berlanjut = 5."},
+{m:"Anti Radikalisme",q:"Seorang rekan kerja sering menyebarkan pandangan ekstrem dan mengajak pegawai lain tidak menaati kebijakan pemerintah. Respons Anda…",o:["Mengikuti pandangannya bila terdengar masuk akal","Mengabaikannya karena itu hak berpendapat","Mengingatkannya secara pribadi tentang kewajiban ASN setia pada Pancasila dan UUD 1945","Mengingatkannya secara pribadi dan, bila ajakannya berlanjut, menyampaikan keprihatinan kepada atasan atau bagian kepegawaian sesuai prosedur","Mengunggah ucapannya ke media sosial agar viral"],sc:[1,3,4,5,2],e:"Tegur + jalur resmi bila berlanjut = 5; berhenti di teguran = 4."},
+{m:"Anti Radikalisme",q:"Beredar hoaks bernuansa kebencian antar kelompok masyarakat di grup warga tempat tinggal Anda. Anda…",o:["Meneruskan agar semua tahu risikonya","Membalas dengan hujatan setara","Tidak menyebarkan, memberi klarifikasi berbasis data resmi, dan melaporkan ke pengelola grup","Mengabaikan karena bukan pekerjaan Anda","Keluar dari grup"],sc:[1,2,5,3,4],e:"Tolak hoaks dengan data + lapor = 5."},
+{m:"Anti Radikalisme",q:"Rekan kerja sering mengulang narasi bahwa kelompok masyarakat tertentu adalah 'musuh bangsa'. Anda…",o:["Setuju bila datanya masuk akal","Membiarkan karena takut berkonflik","Mengajak diskusi tenang dengan fakta, mengingatkan semangat Bhinneka Tunggal Ika, dan menegaskan batas jika berlanjut","Melaporkan langsung tanpa pernah berbicara dengannya","Menghindari semua pembicaraan dengannya"],sc:[1,2,5,3,4],e:"Dialog fakta + penegasan nilai kebangsaan = 5."},
+{m:"Anti Radikalisme",q:"Beredar narasi dari pihak asing yang menggiring antipati masyarakat terhadap pemerintah tanpa dasar fakta. Anda…",o:["Menyebarkannya sebagai informasi bebas","Menyebarkan sebagian yang menurut Anda benar","Tidak menyebarkan, mencocokkan dengan informasi resmi, dan memberikan klarifikasi ketika topik itu dibahas","Menyimpan untuk diri sendiri","Meminta orang lain menilai kebenarannya"],sc:[1,2,5,3,4],e:"Jangan menyebarkan + verifikasi + klarifikasi = 5."},
+{m:"Anti Radikalisme",q:"Anda diminta menyumbang untuk aksi yang rencananya mengganggu peribadatan kelompok lain. Anda…",o:["Menyumbang agar dianggap setia pada kelompok","Menyumbang sedikit agar tidak dianggap aneh","Menolak dan menyampaikan keberatan bahwa aksi itu melanggar nilai toleransi, lalu melaporkan bila ada indikasi penyalahgunaan","Menolak tanpa alasan apa pun","Menyuruh penawar bertanya ke orang lain"],sc:[1,2,5,3,4],e:"Tolak + jelaskan nilai + lapor bila perlu = 5."},
+{m:"Anti Radikalisme",q:"Rekan Anda menganggap Pancasila ketinggalan zaman dan mulai mempengaruhi pegawai muda. Anda…",o:["Setuju karena zaman berubah","Membantah dengan suara keras agar ia berhenti","Mengajak diskusi terbuka dengan fakta sejarah dan relevansinya hari ini, sambil memantau bila pengaruhnya menyebar","Melaporkan tanpa pernah bicara dengannya","Membiarkan pegawai muda menilai sendiri"],sc:[1,2,5,3,4],e:"Dialog fakta yang mendidik = 5."}
+];
+
+// ================= GENERATOR TIU NUMERIK =================
+function optFrom(ans, cands, rng){
+  const set = new Set(); const out = [];
+  for(const c of shuffle(cands,rng)){ if(c!==ans && !set.has(c) && set.size<4){ set.add(c); out.push(c);} }
+  while(out.length<4){ const d = ans + out.length + 1; if(!set.has(d)){set.add(d); out.push(d);} }
+  const all = shuffle([ans,...out],rng);
+  return {o:all, a:all.indexOf(ans)};
+}
+function genBerhitung(rng){
+  const p = pick(rng,[25,20,50]);
+  const X = ri(rng,2,9)*20;
+  const c1 = pick(rng,[4,5]); const f1 = pick(rng,[2,3,4]);
+  const k = 2*ri(rng,3,7); const Y = c1*k;
+  const q = pick(rng,[10,15,25]); const Z = ri(rng,2,10)*20;
+  const ans = Math.round(p/100*X + f1/c1*Y - q/100*Z);
+  const r = optFrom(ans,[ans-15,ans-10,ans-5,ans+5,ans+10,ans+15],rng);
+  return {m:"Berhitung",q:"Hasil dari ("+(p/100).toString().replace(".",",")+" × "+X+") + ("+f1+"/"+c1+" × "+Y+") − ("+q+"% × "+Z+") adalah…",o:r.o.map(String),a:r.a,
+    e:"TRIK: ubah ke pecahan — "+(p/100).toString().replace(".",",")+"×"+X+"="+(p/100*X)+"; "+f1+"/"+c1+"×"+Y+"="+(f1/c1*Y)+"; "+q+"%×"+Z+"="+(q/100*Z)+". Lalu "+(p/100*X)+" + "+(f1/c1*Y)+" − "+(q/100*Z)+" = "+ans+"."};
+}
+function genDeret(rng){
+  const t = ri(rng,0,4); let seq=[], ans=0, pola="";
+  if(t===0){ const s=ri(rng,2,4), d=ri(rng,4,6); seq=[s]; for(let i=0;i<4;i++) seq.push(seq[i]+d+2*i); ans=seq[4]+d+8; pola="selisih naik +2 tiap langkah ("+d+", "+(d+2)+", "+(d+4)+", "+(d+6)+", "+(d+8)+")"; }
+  else if(t===1){ const s=pick(rng,[3,5,7,9]); seq=[s]; for(let i=0;i<4;i++) seq.push(seq[i]*2+1); ans=seq[4]*2+1; pola="×2 + 1"; }
+  else if(t===2){ const a=ri(rng,2,6), b=a+ri(rng,1,3); seq=[a,b]; for(let i=0;i<3;i++) seq.push(seq[i]+seq[i+1]); ans=seq[3]+seq[4]; pola="Fibonacci (jumlah dua suku sebelumnya)"; }
+  else if(t===3){ const s=pick(rng,[100,140,180,220]); seq=[s]; for(let i=0;i<4;i++) seq.push(i%2===0?seq[i]/2:seq[i]+2); ans=seq[4]/2; pola="bergantian ÷2 dan +2"; }
+  else { const c=ri(rng,0,3); seq=[2+c,6+c,12+c,20+c,30+c]; ans=42+c; pola="n×(n+1) + "+c; }
+  const r = optFrom(ans,[ans-3,ans-2,ans-1,ans+1,ans+2,ans+3],rng);
+  return {m:"Deret Angka",q:seq.join(", ")+", …  Angka berikutnya adalah…",o:r.o.map(String),a:r.a,e:"TRIK: cek selisih dulu, lalu rasio, lalu Fibonacci. Polanya: "+pola+" → jawaban "+ans+"."};
+}
+function relLabel(vals,names,order){
+  const arr = order.map(n=>({n,v:vals[n]}));
+  arr.sort((x,y)=> y.v-x.v);
+  let parts=[], i=0;
+  while(i<arr.length){ let j=i; while(j+1<arr.length && arr[j+1].v===arr[i].v) j++;
+    parts.push(arr.slice(i,j+1).map(x=>x.n).join(" = ")); i=j+1; }
+  return parts.join(" > ");
+}
+const RELS = ["P > Q > R","P > R > Q","Q > P > R","Q > R > P","R > P > Q","R > Q > P","P = Q > R","P = R > Q","Q = R > P","R > P = Q","Q > P = R","P > Q = R","P = Q = R"];
+function genPK(rng){
+  if(rng()<0.45){
+    const a = pick(rng,[15,20,25,40,45,60]); const X = pick(rng,[60,120,240,360,450]);
+    return {m:"Perbandingan Kuantitatif",q:"x = "+a+"% dari "+X+"; y = "+X+"% dari "+a+". Hubungan yang tepat adalah…",
+      o:["x > y","x < y","x = y","x = 2y","tidak dapat ditentukan"],a:2,
+      e:"TRIK: a% dari b SELALU sama dengan b% dari a (keduanya = a×b/100). Di sini keduanya = "+(a*X/100)+"."};
+  }
+  const p = pick(rng,[10,15,20,25]); const A = pick(rng,[200,240,320,400,600]);
+  const P = p*A/100;
+  const c1 = pick(rng,[4,5,8]); const f1 = pick(rng,[2,3]); const k = ri(rng,5,30); const B = c1*k; const Q = f1*k;
+  const n = ri(rng,12,44); const R = n*n;
+  const correct = relLabel({P:P,Q:Q,R:R},null,["P","Q","R"]);
+  const wrong = shuffle(RELS.filter(x=>x!==correct),rng).slice(0,4);
+  const all = shuffle([correct,...wrong],rng);
+  return {m:"Perbandingan Kuantitatif",q:"P = "+p+"% dari "+A+"; Q = "+f1+"/"+c1+" dari "+B+"; R = √"+R+". Hubungan yang benar adalah…",o:all,a:all.indexOf(correct),
+    e:"TRIK: hitung tiga nilai: P="+(p*A/100)+", Q="+(f1/c1*B)+"="+Q+", R="+(n*n)+"^½="+n+". Susun urutannya: "+correct+"."};
+}
+function genCerita(rng){
+  const t = ri(rng,0,3);
+  if(t===0){
+    const pair = pick(rng,[[10,15],[12,6],[20,30],[15,30],[12,4],[20,5]]);
+    const [a,b]=pair; const ans = a*b/(a+b);
+    const r = optFrom(ans,[ans-1,ans-2,ans+1,ans+2,ans*2],rng);
+    return {m:"Soal Cerita",q:"Andi menyelesaikan pekerjaan dalam "+a+" hari, Budi dalam "+b+" hari. Bila bekerja bersama-sama, pekerjaan itu selesai dalam…",o:r.o.map(x=>x+" hari"),a:r.a,
+      e:"TRIK: kerja bersama = 1/(1/"+a+" + 1/"+b+") = "+a+"×"+b+"/("+a+"+"+b+") = "+ans+" hari."};
+  }
+  if(t===1){
+    const base = pick(rng,[200000,300000,400000,500000]);
+    const d1 = pick(rng,[20,30,50]); const d2 = pick(rng,[10,20]);
+    const ans = Math.round(base*(100-d1)/100*(100-d2)/100);
+    const r = optFrom(ans,[ans-20000,ans-10000,ans+10000,ans+20000,Math.round(base*(100-d1-d2)/100)],rng);
+    return {m:"Soal Cerita",q:"Harga barang Rp"+base.toLocaleString("id-ID")+" dengan diskon bertingkat "+d1+"% lalu "+d2+"%. Harga yang harus dibayar adalah…",o:r.o.map(x=>"Rp"+x.toLocaleString("id-ID")),a:r.a,
+      e:"TRIK: diskon bertingkat DIKALI, bukan dijumlahkan: "+base.toLocaleString("id-ID")+" × "+(100-d1)+"% × "+(100-d2)+"% = Rp"+ans.toLocaleString("id-ID")+"."};
+  }
+  if(t===2){
+    const k = pick(rng,[2,3]); const u = pick(rng,[6,8,10]); const tt = pick(rng,[5,8,10]);
+    const q = k*u, s = u, ans = q+tt;
+    const r = optFrom(ans,[ans-2,ans-4,ans+2,ans+4,ans+8],rng);
+    return {m:"Soal Cerita",q:"Umur ayah "+k+" kali umur anaknya. Jumlah umur mereka "+(q+s)+" tahun. Umur ayah "+tt+" tahun lagi adalah…",o:r.o.map(x=>x+" tahun"),a:r.a,
+      e:"TRIK: anak = "+(q+s)+"/("+(k+1)+") = "+u+", ayah = "+q+". "+tt+" tahun lagi: "+q+" + "+tt+" = "+ans+"."};
+  }
+  const v1 = pick(rng,[40,60]); const v2 = v1*1.5;
+  const tMeet = v1*0.5/(v2-v1); const ans = Math.round(v1*tMeet);
+  const r = optFrom(ans,[ans-20,ans-10,ans+10,ans+20,ans+30],rng);
+  return {m:"Soal Cerita",q:"Kereta berangkat pukul 08.00 dengan kecepatan "+v1+" km/jam. Tiga puluh menit kemudian mobil menyusul dari tempat yang sama dengan kecepatan "+v2+" km/jam pada rute yang sama. Saat mobil menyusul kereta, kereta telah menempuh…",o:r.o.map(x=>x+" km"),a:r.a,
+    e:"TRIK: selisih kecepatan "+(v2-v1)+" km/jam menutup head start "+(v1*0.5)+" km → bertemu "+tMeet+" jam → jarak kereta = "+v1+" × "+tMeet+" = "+ans+" km."};
+}
+function genNumerik(rng){
+  return [...Array(4)].map(()=>genBerhitung(rng)).concat(
+         [...Array(4)].map(()=>genDeret(rng)),
+         [...Array(3)].map(()=>genPK(rng)),
+         [...Array(4)].map(()=>genCerita(rng)));
+}
+
+// ================= BANGUN PAKET =================
+function paketOptions(o,rng,a){ // TWK/TIU: acak opsi, lacak jawaban
+  const correct = o[a];
+  const s = shuffle(o,rng);
+  return {o:s, a:s.indexOf(correct)};
+}
+function paketOptionsTKP(q,rng){
+  const zipped = q.o.map((t,i)=>({t,s:q.sc[i]}));
+  const s = shuffle(zipped,rng);
+  return {o:s.map(x=>x.t), sc:s.map(x=>x.s)};
+}
+function buildPaket(p){
+  const rng = mulberry32(7777 + p*13);
+  const twk = shuffle(TWK.map(q=>{const z=paketOptions(q.o,rng,q.a);return {s:"TWK",m:q.m,q:q.q,o:z.o,a:z.a,e:q.e};}),rng);
+  const verbal = TIUV.slice(0,12).map(q=>{const z=paketOptions(q.o,rng,q.a);return {s:"TIU",m:q.m,q:q.q,o:z.o,a:z.a,e:q.e};});
+  const fig    = TIUV.slice(12).map(q=>{const z=paketOptions(q.o,rng,q.a);return {s:"TIU",m:q.m,q:q.q,o:z.o,a:z.a,e:q.e};});
+  const num    = genNumerik(rng).map(q=>Object.assign({s:"TIU"}, q));
+  const tiu = shuffle([...verbal, ...num, ...fig], rng);
+  const tkp = shuffle(TKP.map(q=>{const z=paketOptionsTKP(q,rng);return {s:"TKP",m:q.m,q:q.q,o:z.o,sc:z.sc,e:q.e};}),rng);
+  return [...twk, ...tiu, ...tkp];
+}
+
+// ================= TRIK CEPAT =================
+const TRIK = [
+["TWK — Wawasan Kebangsaan","Hafalkan kunci: Pasal 35 bendera, 36 bahasa, 36A lambang, 36B lagu, 36C diatur UU; 28I(1) hak yang tak dapat dikurangi; amandemen terakhir 2002; MK menguji UU (24C); Bhinneka Tunggal Ika dari Sutasoma; Sumpah Pemuda 28 Okt 1928."],
+["TWK — Sikap (nasionalisme/integritas/bela negara)","Opsi terbaik = patuh aturan + kejujuran + jalur resmi (inspektorat/unit gratifikasi). Opsi 'diam', 'menerima kecil-kecilan', atau 'menyimpan bukti tapi ikut salah' selalu salah."],
+["TWK — Bahasa Indonesia","Hapus pleonasme (para hadirin, agar supaya, sejak dari); kalimat jangan diawali 'bagi' (kehilangan subjek); cek KBBI untuk kata baku; di- serangkai untuk pasif, dipisah untuk tempat."],
+["TIU — Silogisme","Dari premis 'sebagian' → kesimpulan 'sebagian'. A→B tidak berarti B→A. Modus tollens: A→B, ¬B → ¬A. Hindari jawaban mutlak."],
+["TIU — Penalaran Induktif","Selalu pilih kesimpulan berhati-hati: 'cenderung', 'cenderung lebih', 'sebagian besar'. Kata 'pasti', 'menjamin', 'satu-satunya' = jebakan."],
+["TIU — Analitis","Buat garis waktu/tabel di kertas buram. Isi dulu constraint paling kaku (posisi pasti, pasangan berurutan, hari terlarang). Coret kemungkinan yang melanggar."],
+["TIU — Berhitung","Ubah persen/desimal ke pecahan: 25%=¼, 50%=½, 20%=⅕, 15%=3/20. Hitung tahap demi tahap, jangan mengerjakan semua sekaligus di kepala."],
+["TIU — Deret Angka","Urutan cek: (1) selisih konstan/naik, (2) rasio ×2 ×3, (3) Fibonacci, (4) operasi bergantian (÷2 dan +2). Tulis selisihnya di bawah angka."],
+["TIU — Perbandingan Kuantitatif","Ingat trik a% dari b = b% dari a. Untuk tiga nilai, hitung semuanya dulu baru bandingkan; jangan bandingkan setengah hitung."],
+["TIU — Soal Cerita","Kerja bersama = a×b/(a+b) hari. Diskon bertingkat = dikali bertingkat. Menyusul = selisih kecepatan menutup head start. Substitusi pilihan ke soal bila buntu."],
+["TIU — Figural & Matriks","Daftar atribut (bentuk, jumlah, arah, ukuran) lalu cek satu per satu; jawaban benar harus memenuhi SEMUA aturan. Pengecoh biasanya benar hanya di satu atribut."],
+["TKP — Strategi","Opsi nilai 5 = paling tuntas + sesuai aturan + kolaboratif + berinisiatif. Nilai 4 = benar tapi setengah jalan. Nilai 3 = pasif/menunggu. Nilai 1–2 = melanggar aturan, menyembunyikan, atau memihak. JANGAN kosongkan TKP — kosong = 0, opsi terlemah pun = 1."],
+["Manajemen Waktu","110 soal/100 menit. TWK ±30 dtk/soal (selesai <15 mnt). TIU: verbal & numerik ±90 dtk/soal — bila >2 menit, tandai dan lewati. TKP ±40 dtk (selesai <30 mnt). Sisakan 10 menit untuk soal tertanda."]
+];
+
+// ================= UI =================
+const PAKET_N = 15;
+let paket = 0, ALL = [], ans = [], cur = 0, tLeft = 100*60, tInt = null, submitted = false;
+
+function renderPaketList(){
+  const el = document.getElementById("paketList"); el.innerHTML = "";
+  for(let i=1;i<=PAKET_N;i++){
+    const b = document.createElement("div");
+    b.className = "paket"; b.textContent = i;
+    b.onclick = ()=>{ paket = i; document.querySelectorAll(".paket").forEach(x=>x.classList.remove("sel")); b.classList.add("sel");
+      document.getElementById("btnStart").disabled = false;
+      document.getElementById("paketInfo").textContent = "Paket "+i+" siap — soal TIU numerik khusus paket ini."; };
+    el.appendChild(b);
+  }
+}
+function mulai(){
+  if(!paket) return;
+  ALL = buildPaket(paket);
+  ans = new Array(ALL.length).fill(null);
+  submitted = false; cur = 0; tLeft = 100*60;
+  document.getElementById("start").classList.add("hidden");
+  document.getElementById("result").classList.add("hidden");
+  document.getElementById("confirmBox").classList.add("hidden");
+  document.getElementById("exam").classList.remove("hidden");
+  document.getElementById("paketNo").textContent = paket;
+  buildGrid(); render();
+  if(tInt) clearInterval(tInt);
+  tInt = setInterval(tick, 1000);
+}
+function tick(){
+  tLeft--;
+  document.getElementById("timer").textContent = Math.floor(tLeft/60)+":"+String(tLeft%60).padStart(2,"0");
+  if(tLeft<=0){ clearInterval(tInt); submit(true); }
+}
+function buildGrid(){
+  const g = document.getElementById("grid"); g.innerHTML = "";
+  ALL.forEach((_,i)=>{ const d = document.createElement("div");
+    d.className="gq"; d.textContent=i+1; d.onclick=()=>{cur=i;render();}; g.appendChild(d); });
+}
+function refreshGrid(){
+  document.querySelectorAll(".gq").forEach((d,i)=>{
+    d.className = "gq" + (ans[i]!==null?" ans":"") + (i===cur?" cur":""); });
+}
+function render(){
+  const q = ALL[cur];
+  document.getElementById("curNo").textContent = cur+1;
+  let h = `<div><span class="badge b${q.s}">${q.s} — ${q.m}</span></div>
+  <h2 style="margin:10px 0;">Soal ${cur+1}</h2><p style="font-size:16px;line-height:1.6;">${q.q}</p>`;
+  q.o.forEach((t,i)=>{ h += `<div class="opt ${ans[cur]===i?"sel":""}" onclick="pilih(${i})"><b>${"ABCDE"[i]}.</b> ${t}</div>`; });
+  document.getElementById("qcard").innerHTML = h;
+  refreshGrid();
+}
+function pilih(i){ ans[cur]=i; render(); }
+function nav(d){ cur = Math.max(0, Math.min(ALL.length-1, cur+d)); render(); }
+function konfirmasiSelesai(){
+  const kosong = ans.filter(a=>a===null).length;
+  document.getElementById("confirmMsg").textContent = kosong>0
+    ? "Masih ada "+kosong+" soal belum dijawab (TWK/TIU kosong = 0 poin, TKP kosong = 0 poin). Yakin akhiri tes?"
+    : "Semua soal sudah dijawab. Akhiri tes dan lihat hasil?";
+  document.getElementById("confirmBox").classList.remove("hidden");
+  document.getElementById("confirmBox").scrollIntoView();
+}
+function submit(auto){
+  if(submitted) return; submitted = true;
+  clearInterval(tInt);
+  document.getElementById("confirmBox").classList.add("hidden");
+  let sc = {TWK:0,TIU:0,TKP:0}; const perMat = {};
+  ALL.forEach((q,i)=>{
+    perMat[q.m] = perMat[q.m] || {benar:0,total:0,score:0,maxScore:0,sub:q.s};
+    perMat[q.m].total++; perMat[q.m].maxScore += 5;
+    if(q.s==="TKP"){ const v = ans[i]===null?0:q.sc[ans[i]]; sc.TKP+=v; perMat[q.m].score+=v; }
+    else if(ans[i]===q.a){ sc[q.s]+=5; perMat[q.m].score+=5; perMat[q.m].benar++; }
+  });
+  const pass = {TWK: sc.TWK>=65, TIU: sc.TIU>=80, TKP: sc.TKP>=166};
+  const lulusAll = pass.TWK && pass.TIU && pass.TKP;
+  let h = `<div class="card"><h1>${auto?"⏰ Waktu Habis":"🎉"} Hasil Tryout — Paket ${paket}</h1>
+  <p class="muted">Simulasi KepmenPANRB 674/2026 · ${new Date().toLocaleString("id-ID")}</p>
+  <table><tr><th>Subtes</th><th>Skor</th><th>Maksimal</th><th>Ambang</th><th>Status</th></tr>`;
+  [["TWK",65],["TIU",80],["TKP",166]].forEach(([s,t])=>{
+    h += `<tr><td><span class="badge b${s}">${s}</span></td><td><b>${sc[s]}</b></td><td>${{TWK:150,TIU:175,TKP:225}[s]}</td><td>${t}</td>
+    <td class="${pass[s]?"lulus":"gugur"}">${pass[s]?"✔ Lolos":"✘ Di bawah ambang"}</td></tr>`; });
+  h += `<tr><td colspan="4"><b>Status keseluruhan</b></td><td class="${lulusAll?"lulus":"gugur"}">${lulusAll?"LOLOS":"BELUM LOLOS"}</td></tr></table>`;
+  if(!lulusAll){
+    const k=[]; if(!pass.TWK)k.push("TWK "+sc.TWK+"/65 → butuh minimal 13 benar");
+    if(!pass.TIU)k.push("TIU "+sc.TIU+"/80 → butuh minimal 16 benar");
+    if(!pass.TKP)k.push("TKP "+sc.TKP+"/166 → latih pola memilih opsi paling tuntas & kolaboratif");
+    h += `<div class="exp">📌 <b>Fokus perbaikan:</b><br>${k.join("<br>")}</div>`; }
+  h += `</div><div class="card"><h2>Rincian per Sub-Materi</h2><table><tr><th>Subtes</th><th>Sub-Materi</th><th>Skor</th><th>Maks</th><th>Capaian</th></tr>`;
+  Object.entries(perMat).forEach(([m,d])=>{ const pct = Math.round(d.score/d.maxScore*100);
+    h += `<tr><td><span class="badge b${d.sub}">${d.sub}</span></td><td>${m}</td><td>${d.score}</td><td>${d.maxScore}</td>
+    <td><span class="pill ${pct>=80?"p5":pct>=50?"p3":"p1"}">${pct}%</span></td></tr>`; });
+  h += `</table></div>`;
+  h += `<div class="card"><h2>⚡ Trik Cepat per Sub-Materi</h2>`;
+  TRIK.forEach(([m,t])=>{ h += `<div class="trik"><b>${m}</b><br>${t}</div>`; });
+  h += `</div><div class="card"><h2>Pembahasan Semua Soal (Paket ${paket})</h2>`;
+  ALL.forEach((q,i)=>{
+    const my = ans[i]; let detail;
+    if(q.s==="TKP"){ const v = my===null?0:q.sc[my];
+      detail = "Jawabanmu: "+(my===null?"<i>kosong (0)</i>":"<b>"+("ABCDE"[my])+"</b> (nilai "+v)+")<br>Opsi bernilai 5: <b>"+("ABCDE"[q.sc.indexOf(5)])+"</b> — "+q.o[q.sc.indexOf(5)];
+    } else detail = my===q.a ? `✔ <span class="lulus">Benar</span> (5)` : `✘ <span class="gugur">Salah/kosong (0)</span>. Jawaban benar: <b>${"ABCDE"[q.a]}</b> — ${q.o[q.a]}`;
+    h += `<div class="review-item"><b>No. ${i+1}</b> <span class="badge b${q.s}">${q.s}</span> <span class="muted">${q.m}</span>
+    <p>${q.q}</p><p>${detail}</p><div class="exp">💡 ${q.e}</div></div>`;
+  });
+  h += `</div><div class="card">
+  <button class="btn" onclick="document.getElementById('result').classList.add('hidden');document.getElementById('start').classList.remove('hidden');window.scrollTo(0,0)">↻ Pilih Paket Lain</button>
+  <button class="btn success" onclick="mulai()">↻ Ulangi Paket ${paket}</button></div>`;
+  document.getElementById("exam").classList.add("hidden");
+  const R = document.getElementById("result"); R.classList.remove("hidden"); R.innerHTML = h;
+  window.scrollTo(0,0);
+}
+renderPaketList();
+</script>
+</body>
+</html>
